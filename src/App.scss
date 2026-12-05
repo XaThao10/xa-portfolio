@@ -1,7 +1,31 @@
 $primary-color: #2cd4bf;
 
-@import 'animate.css';
-@import 'loaders.css/src/animations/pacman.scss';
+// Shared entrance animation used across the site: fade up out of a soft blur.
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
 
 
 input,
@@ -25,7 +49,6 @@ textarea{
         position: relative;
         margin-bottom: 20px;
         left: 10px;
-        animation: fadeIn 1s 1.2s backwards;
 
         &::before{
         content: '<h1>';
@@ -46,7 +69,7 @@ textarea{
             position: absolute;
             margin-top: 18px;
             margin-left: 20px;
-            animation: fadeIn 1s 1.7s backwards; 
+            animation: reveal 0.6s 0.5s backwards;
             opacity: .4;
         }
     }
@@ -54,35 +77,68 @@ textarea{
         font-size: 18px !important;
         font-family: sans-serif !important;
         min-width: fit-content;
-        animation: pulse 1s;
-        animation-delay: 3s;
         margin-bottom: 20px;
-
-        &:nth-of-type(1){
-            animation-delay: 1.3s;
-        }
-        &:nth-of-type(2){
-            animation-delay: 1.4s;
-        }
-        &:nth-of-type(3){
-            animation-delay: 1.5s;
-        }
     }
   }
 }
 
-.loader-active{
-  display: block;
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin: auto;
-  top: 0;
-  bottom: 0;
-  width: 50px;
-  height: 50px;
-  animation: fadeOut 1s 1s;
-  animation-fill-mode: forwards;
+// Shared rounded icon button, used for social links in the sidebar and on Home.
+// Size with --size (button) and --icon (glyph) where it's used.
+.social-bubble{
+  --size: 46px;
+  --icon: 19px;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(var(--size) * 0.3);
+  font-size: var(--icon);
+  color: #c9d1d9;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease,
+    border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover,
+  &:focus{
+    color: #ffe53f;
+    text-decoration: none;
+  }
+
+  &:hover{
+    border-color: rgba(255, 229, 63, 0.45);
+    box-shadow: 0 8px 20px -8px rgba(255, 229, 63, 0.5);
+    transform: translateY(-3px);
+  }
+
+  &:focus-visible{
+    outline: 2px solid #ffe53f;
+    outline-offset: 2px;
+  }
+}
+
+// Shared pill-shaped call-to-action style, matching the rounded nav.
+// Each button keeps its own colors in its page's stylesheet.
+.flat-button,
+.cardBtn{
+  border-radius: 999px !important;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(219, 185, 87, 0.75);
+  }
+
+  &:active{
+    transform: translateY(0) scale(0.98);
+  }
+
+  &:focus-visible{
+    outline: 2px solid #ffe53f;
+    outline-offset: 3px;
+  }
 }
 
 

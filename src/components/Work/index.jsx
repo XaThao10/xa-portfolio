@@ -1,10 +1,7 @@
-import Loader from 'react-loaders';
 import './index.scss';
 import AnimatedLetters from '../AnimatedLetters';
-import Button from 'react-bootstrap/Button';
-import Card from 'react-bootstrap/Card';
 import { useState } from 'react';
-import LazyLoad from 'react-lazyload';
+import anaplanImage from '../../assets/images/anaplan.jpg';
 
 
 const Work = () => {
@@ -12,6 +9,14 @@ const Work = () => {
     const [letterClass] = useState('text-animate')
     const projectText = ['P','r','o','j','e','c','t','s']
     const projectsInfo = [
+        {
+            title: "Anaplan",
+            description: "An enterprise-level website where I develop and maintain reusable AEM components and page templates, translating designs into responsive, high-performing pages alongside designers, developers, and marketing teams.",
+            cms: "CMS: Adobe Experience Manager (AEM)",
+            theme: "Built with: AEM Core Components, HTL, Sling Models",
+            image: anaplanImage,
+            url: "https://www.anaplan.com/",
+        },
         {
             title: "React Movie App",
             description: "This is a react movie app that I built. This started off as a travel app tutorial but I built off it and convert it to a movie app.",
@@ -146,23 +151,36 @@ const Work = () => {
     ];
 
     const renderProject = (project, index) => {
+        // Short details ("CMS: WordPress", "Theme: Divi") show as tags;
+        // anything longer shows as a small note under them.
+        const details = [project.cms, project.theme].filter((d) => d && d !== 'None')
+        const tags = details.filter((d) => d.length <= 40)
+        const notes = details.filter((d) => d.length > 40)
+
         return (
-            <Card style={{ width: '25rem' }} key={index} className='box'>
-            <a href={project.url} target="_blank">
-                <LazyLoad>
-              <Card.Img variant="top" src={project.image} />
-              </LazyLoad></a>
-              <Card.Body>
-                <Card.Title>{project.title}</Card.Title>
-                <Card.Text>{project.cms}</Card.Text>
-                <Card.Text>{project.theme}</Card.Text>
-                <Card.Text>{project.description}</Card.Text>
-                <a href={project.url} target="_blank">
-                <Button className='cardBtn'>VIEW SITE</Button>
+            <article key={index} className='project-card' style={{ '--n': index }}>
+                <a href={project.url} target="_blank" rel="noreferrer" className='project-card__media' tabIndex={-1} aria-hidden='true'>
+                    <img src={project.image} alt='' loading='lazy' />
                 </a>
-              </Card.Body>
-            </Card>
-            );
+                <div className='project-card__body'>
+                    <h3 className='project-card__title'>{project.title}</h3>
+                    {tags.length > 0 && (
+                        <div className='project-card__tags'>
+                            {tags.map((tag) => (
+                                <span className='project-card__tag' key={tag}>{tag}</span>
+                            ))}
+                        </div>
+                    )}
+                    {notes.map((note) => (
+                        <p className='project-card__note' key={note}>{note}</p>
+                    ))}
+                    <p className='project-card__desc'>{project.description}</p>
+                    <a href={project.url} target="_blank" rel="noreferrer" className='cardBtn card-cta'>
+                        VIEW SITE
+                    </a>
+                </div>
+            </article>
+        );
     };
 
     return (
@@ -177,7 +195,8 @@ const Work = () => {
                     </h1>
                         <div className='project-header'>
                          <div className='project-text'>
-                        <p >Here are some projects I done in the past with my previous team.<br/> Most of these are built in WordPress with Theme builder like  Divi and Elementor.</p>
+                        <p>Here are some of the projects I&rsquo;ve had the opportunity to work on throughout my career, ranging from custom WordPress websites to enterprise-level digital experiences.</p>
+                        <p>My work includes front-end development, CMS implementation, reusable component development, and translating designs into responsive, user-friendly websites. These projects reflect my experience collaborating with designers, developers, and cross-functional teams to build and maintain digital experiences.</p>
                         </div>
                         </div>
                         </div>
@@ -186,7 +205,6 @@ const Work = () => {
                 </div>
             </div>
         </div>
-            <Loader type='pacman' />
         </>
     )
 }

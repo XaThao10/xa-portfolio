@@ -1,98 +1,263 @@
+$teal: #2cd4bf;
+$gold: #dbb957;
+$muted: #8b97a6;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+.about-me {
+  animation: reveal 0.7s 0.25s backwards;
+}
 
-  .about-me{
-    animation: fadeIn 1s 1.7s backwards; 
-  }
+.about-intro {
+  font-family: monospace !important;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: $gold;
+  margin: 10px 0 20px;
+}
 
-  .skill-list{
-    font-family: monospace !important;
-    padding: 15px 0px;
-    font-size: 26px !important;
-    font-weight: bold;  
-    color: #dbb957;
-    letter-spacing: 2px;
-  }
-  
-  .cube{
-    animation: fadeIn 3s backwards;
-    animation-delay: 1s;
-  }
-  .cubespinner {
-    margin-top: 80px;
-    animation-name: spincube;
-    animation-timing-function: ease-in-out 3s;
-    animation-iteration-count: infinite;
-    animation-duration: 12s;
-    transform-style: preserve-3d;
-    transform-origin: 100px 100px 0;
-    margin-left: calc(50% - 100px);
-  
-    div {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      border: 2px solid rgb(0, 0, 0);
-      background: rgba(0, 0, 0, 0.4);
-      text-align: center;
-      font-size: 100px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 0 20px 0px rgb(58, 58, 58);
-    }
+/* ------------------------------------------------------------------ */
+/* Honeycomb of skills                                                 */
+/* ------------------------------------------------------------------ */
 
-  
-    .face1 {
-      transform: translateZ(100px);
-    }
-    .face2 {
-      transform: rotateY(90deg) translateZ(100px);
-    }
-    .face3 {
-      transform: rotateY(90deg) rotateX(90deg) translateZ(100px);
-    }
-    .face4 {
-      transform: rotateY(180deg) rotateZ(90deg) translateZ(100px);
-    }
-    .face5 {
-      transform: rotateY(-90deg) rotateZ(90deg) translateZ(100px);
-    }
-    .face6 {
-      transform: rotateX(-90deg) translateZ(100px);
-    }
-  }
-  
-  @keyframes spincube {
-    from,
-    to {
-      transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
-    }
-    16% {
-      transform: rotateY(-90deg);
-    }
-    33% {
-      transform: rotateY(-90deg) rotateZ(90deg);
-    }
-    50% {
-      transform: rotateY(-180deg) rotateZ(90deg);
-    }
-    66% {
-      transform: rotateY(-270deg) rotateX(90deg);
-    }
-    83% {
-      transform: rotateX(90deg);
-    }
-  }
-
-
-  
-.wrapper{
+.honeycomb {
+  // Hexagon width; height follows the pointy-top hexagon ratio.
+  --hex: clamp(70px, 7vw, 100px);
+  --hex-h: calc(var(--hex) * 1.1547);
+  --gap: 6px;
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+}
 
-  .column{
-    flex: 50%;
+.honeycomb__row {
+  display: flex;
+  gap: var(--gap);
+
+  // Rows overlap by a quarter hexagon so the tiles interlock.
+  & + & {
+    margin-top: calc(var(--hex-h) * -0.25 + var(--gap));
+  }
+}
+
+.hex {
+  position: relative;
+  width: var(--hex);
+  height: var(--hex-h);
+  cursor: default;
+  outline: none;
+  animation: hex-in 0.6s $ease backwards;
+  animation-delay: calc(0.3s + var(--i) * 35ms);
+  transition: transform 0.35s $ease, opacity 0.3s ease, filter 0.3s ease;
+
+  // The outer shape acts as the border.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &.is-active {
+    z-index: 2;
+    transform: translateY(-4px) scale(1.12);
+    filter: drop-shadow(0 0 14px var(--c));
+
+    &::before {
+      background: var(--c);
+    }
+
+    .hex__inner {
+      background: radial-gradient(
+        circle at 50% 35%,
+        color-mix(in srgb, var(--c) 28%, transparent),
+        #0d1622 75%
+      );
+    }
+
+    .hex__icon,
+    .hex__text {
+      transform: scale(1.1);
+    }
+
+    .hex__label {
+      color: #fff;
+    }
+  }
+}
+
+.hex__inner {
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(160deg, #132131, #0b131e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.3s ease;
+}
+
+.hex__icon {
+  font-size: calc(var(--hex) * 0.32);
+  color: var(--c);
+  transition: transform 0.35s $ease;
+}
+
+.hex__text {
+  font-family: 'Arial Black', 'Helvetica Neue', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--hex) * 0.22);
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--c);
+  transition: transform 0.35s $ease;
+}
+
+.hex__label {
+  font-family: monospace;
+  font-size: calc(var(--hex) * 0.105);
+  letter-spacing: 0.5px;
+  color: $muted;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+// When a category is highlighted, dim the tiles outside it.
+.honeycomb.is-filtered .hex:not(.is-match):not(.is-active) {
+  opacity: 0.25;
+  filter: grayscale(0.8);
+}
+
+.honeycomb.is-filtered .hex.is-match:not(.is-active) {
+  filter: drop-shadow(0 0 10px var(--c));
+
+  &::before {
+    background: var(--c);
+  }
+}
+
+.honeycomb__caption {
+  min-height: 52px;
+  margin-top: 22px;
+  text-align: center;
+  font-family: monospace;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: $muted;
+  animation: reveal 0.6s 0.9s backwards;
+
+  strong {
+    display: block;
+    font-size: 18px;
+    color: $teal;
+    letter-spacing: 1.5px;
+  }
+}
+
+@keyframes hex-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Skills & tools list                                                 */
+/* ------------------------------------------------------------------ */
+
+.skills {
+  margin: 40px 0 90px;
+  padding: 0 7px; // line up with the bio text above
+  animation: reveal 0.7s 0.5s backwards;
+}
+
+.skills__heading {
+  font-family: monospace;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: $gold;
+  margin-bottom: 22px;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.skills__card {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(19, 33, 49, 0.9), rgba(11, 19, 30, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform 0.35s $ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover,
+  &.is-active {
+    transform: translateY(-4px);
+    border-color: rgba(44, 212, 191, 0.5);
+    box-shadow: 0 16px 36px -18px rgba(44, 212, 191, 0.55);
+
+    .skills__title {
+      color: $teal;
+    }
+
+    .skills__chip {
+      border-color: rgba(44, 212, 191, 0.35);
+      color: #fff;
+    }
+  }
+}
+
+.skills__title {
+  font-family: monospace;
+  font-size: 15px !important;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: $gold;
+  margin-bottom: 14px;
+  transition: color 0.3s ease;
+}
+
+.skills__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills__chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: monospace;
+  font-size: 13px;
+  color: #c9d1d9;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+
+  &:hover {
+    background: rgba(44, 212, 191, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hex,
+  .hex *,
+  .skills__card {
+    animation: none !important;
+    transition: none !important;
   }
 }
