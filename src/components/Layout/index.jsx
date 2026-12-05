@@ -1,4 +1,5 @@
 import { Outlet, useLocation } from 'react-router';
+import { useLayoutEffect } from 'react';
 import Sidebar from '../Sidebar';
 import './index.scss';
 import 'bootstrap/dist/css/bootstrap.css';
@@ -7,6 +8,12 @@ import NavBar from "../NavBar";
 
 const Layout = () => {
     const location = useLocation()
+
+    // Start every page at the top. 'instant' skips Bootstrap's smooth scrolling,
+    // so the new page doesn't visibly scroll up as it appears.
+    useLayoutEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }, [location.pathname])
 
     return (
     <div className='App'>
