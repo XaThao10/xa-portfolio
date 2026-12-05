@@ -28,7 +28,7 @@ h1{
         position: absolute;
         margin-top: 18px;
         margin-left: 20px;
-        animation: fadeIn 1s 1.7s backwards; 
+        animation: reveal 0.6s 0.5s backwards;
         opacity: .4;
     }
 }
@@ -36,12 +36,40 @@ h1{
 .hero-text-animation{
     display: inline-block;
     margin-bottom: 30px;
-    font-size: 28px;
-    background: -webkit-linear-gradient( #2cd4bf, #dbb957, #2cd4bf);
+    // Small right padding so the italic slant of the last letter isn't clipped.
+    padding-right: 0.15em;
+    // Shrinks a little on phones so "Senior Web Developer" fits on one line.
+    font-size: clamp(16px, 5.2vw, 28px);
+    font-weight: 800;
+    font-style: italic;
+    // Site colors: teal to mint to gold, slowly shimmering across the text.
+    background: linear-gradient(
+        90deg,
+        #2cd4bf 0%,
+        #7ef0d9 25%,
+        #ffe53f 50%,
+        #7ef0d9 75%,
+        #2cd4bf 100%
+    );
+    background-size: 200% auto;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
-    opacity: 95%;
+    color: transparent;
+    animation: text-shine 6s linear infinite;
   }
+
+@keyframes text-shine{
+    to{
+        background-position: 200% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .hero-text-animation{
+        animation: none;
+    }
+}
 
   .hero-arrrow-icon{
     font-size: 24px;
@@ -55,19 +83,19 @@ h2{
     font-size: 28px !important;
     font-weight: bold;
     letter-spacing: 3px;
-    animation: fadeIn 1s 1.8s backwards;
+    animation: reveal 0.7s 0.55s backwards;
 }
 
 .flat-button{
+    display: inline-block;
     color: #dbb957;
     font-size: 18px;
     font-weight: bold;
     letter-spacing: 4px;
     font-family: monospace;
     text-decoration: none;
-    padding: 10px 18px;
+    padding: 12px 28px;
     border: 1px solid #dbb957;
-    animation: fadeIn 1s 1.3s backwards !important;
     white-space: nowrap;
     text-align: center;
 
@@ -81,50 +109,99 @@ h2{
 }
 
 .hero-avatar{
-    border-radius: 50px;
     justify-content: center;
-    animation: fadeIn 3s backwards;
-    animation-delay: 1.5s;
 
+    // Square photo frame with a dark overlay on top of the image.
     .avatar{
+        position: relative;
+        display: inline-block;
         width: 20%;
-        border-radius: 50px;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 32px;
         border: 3px #2cd4bf solid;
+        // Matches the first frame of avatar-glow so the loop starts smoothly.
+        box-shadow: 0 0 0 6px rgba(44, 212, 191, 0.08), 0 0 44px 2px rgba(44, 212, 191, 0.4);
+        // Scales in out of a blur, then a slow teal glow "breathes" around the frame.
+        animation:
+            reveal-scale 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards,
+            avatar-glow 8s ease-in-out 0.9s infinite;
+
+        img{
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            transition: transform 0.6s ease;
+        }
+
+        // Dark overlay: a light tint everywhere, darker toward the bottom.
+        &::after{
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10, 15, 26, 0.15) 0%,
+                rgba(10, 15, 26, 0.3) 55%,
+                rgba(10, 15, 26, 0.75) 100%
+            );
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        &:hover{
+            img{
+                transform: scale(1.04);
+            }
+
+            &::after{
+                opacity: 0.6;
+            }
+        }
     }
+}
+
+// Glow and frame rest on teal, fade to yellow, rest, then fade back.
+// The fades are kept short because the in-between blend of the two colors looks green.
+@keyframes avatar-glow{
+    0%, 35%, 100%{
+        border-color: #2cd4bf;
+        box-shadow: 0 0 0 6px rgba(44, 212, 191, 0.08), 0 0 44px 2px rgba(44, 212, 191, 0.4);
+    }
+    50%, 85%{
+        border-color: #ffe53f;
+        box-shadow: 0 0 0 6px rgba(255, 229, 63, 0.08), 0 0 44px 2px rgba(255, 229, 63, 0.38);
+    }
+}
+
+// CONTACT ME button arrives last in the hero sequence.
+.hero-cta{
+    animation: reveal 0.7s 0.85s backwards;
 }
 
 /* social icons */
 .social-icons-container{
-    margin-bottom: 45px;
-    font-size: 30px;
-    color: #fff !important;
-    animation: fadeIn 3s backwards;
-    animation-delay: 1.5s;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 40px;
+    animation: reveal 0.7s 0.7s backwards;
 
-    a{
-        color: #D3d3d3;
-    }
-
-    :hover{
-        color:#dbb957;
-    }
-
-    .social-icon:not(first-child){
-        margin-left: 15px;
+    // Same rounded buttons as the sidebar, a little larger for the hero.
+    .social-bubble{
+        --size: 54px;
+        --icon: 22px;
     }
 }
 
 /* For Tablet View */
 @media screen and (min-device-width: 820px) and (max-device-width: 1180px){
     .hero-avatar{
-        border-radius: 50px;
-        justify-content: center;
-        animation: fadeIn 3s backwards;
-        animation-delay: 1.5s;
-    
         .avatar{
             width: 45% !important;
-            border-radius: 50px;
+            border-radius: 32px;
             border: 3px #2cd4bf solid;
         }
     }
@@ -132,12 +209,10 @@ h2{
 }
 
 /* For Mobile Portrait View */
-@media screen and (max-device-width: 480px)
-and (orientation: portrait) {
+@media screen and (max-width: 480px) {
     .hero-avatar{
-        
         .avatar{
-            width: 45% !important;
+            width: 62% !important;
         }
     }
 
@@ -151,5 +226,118 @@ and (orientation: landscape) {
         .avatar{
             width: 45% !important;
         }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Tech marquee                                                        */
+/* ------------------------------------------------------------------ */
+
+.tech-marquee{
+    margin: 10px 0 70px;
+    animation: reveal 0.8s 1s backwards;
+}
+
+.tech-marquee__label{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8b97a6;
+
+    // Thin lines on either side of the label.
+    &::before,
+    &::after{
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(44, 212, 191, 0.35), transparent);
+    }
+}
+
+.tech-marquee__viewport{
+    overflow: hidden;
+    padding: 10px 0;
+    // Fade the logos out at both edges.
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+
+    &:hover .tech-marquee__track{
+        animation-play-state: paused;
+    }
+}
+
+.tech-marquee__track{
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+.tech-marquee__item{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    // Spacing as margin (not gap) keeps both halves of the loop the same width.
+    margin-right: 44px;
+    font-family: monospace;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: #8b97a6;
+    white-space: nowrap;
+    transition: color 0.3s ease, transform 0.3s ease;
+
+    &:hover{
+        color: var(--c);
+        transform: translateY(-2px);
+
+        .tech-marquee__icon,
+        .tech-marquee__badge{
+            filter: drop-shadow(0 0 10px var(--c));
+        }
+    }
+}
+
+.tech-marquee__icon{
+    font-size: 26px;
+    color: var(--c);
+    opacity: 0.85;
+    transition: filter 0.3s ease;
+}
+
+.tech-marquee__badge{
+    font-family: 'Arial Black', 'Helvetica Neue', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--c);
+    transition: filter 0.3s ease;
+}
+
+@keyframes marquee{
+    to{
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .tech-marquee__track{
+        animation: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: auto;
+        row-gap: 16px;
+    }
+
+    // Without motion, show the list once.
+    .tech-marquee__item[aria-hidden='true']{
+        display: none;
+    }
+
+    .hero-avatar .avatar{
+        animation: none;
     }
 }

@@ -13,7 +13,7 @@ h1{
         position: absolute;
         margin-top: -40px;
         left: 15px;
-        animation: fadeIn 1s 1.7s backwards; 
+        animation: reveal 0.6s 0.5s backwards;
         opacity: .4;
     }
 
@@ -25,11 +25,72 @@ h1{
         position: absolute;
         margin-top: 18px;
         margin-left: 20px;
-        animation: fadeIn 1s 1.7s backwards; 
+        animation: reveal 0.6s 0.5s backwards;
         opacity: .4;
     }
 
 }
 p,h3{
-    animation: fadeIn 1s 1.8s backwards !important;
+    animation: reveal 0.7s 0.3s backwards !important;
+}
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Page transition: each new page fades up out of a soft blur.
+.page-transition{
+    animation: page-in 0.6s $ease backwards;
+}
+
+@keyframes page-in{
+    from{
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(10px);
+    }
+    to{
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+// Thin teal-to-gold bar that sweeps across the top on every page change.
+.route-progress{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 3px;
+    background: linear-gradient(90deg, #2cd4bf, #ffe53f);
+    box-shadow: 0 0 12px rgba(44, 212, 191, 0.7);
+    transform-origin: left center;
+    animation: route-progress 0.9s $ease forwards;
+    pointer-events: none;
+}
+
+@keyframes route-progress{
+    0%{
+        transform: scaleX(0);
+        opacity: 1;
+    }
+    60%{
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    100%{
+        transform: scaleX(1);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .page-transition,
+    .route-progress{
+        animation: none !important;
+    }
+
+    .route-progress{
+        display: none;
+    }
 }

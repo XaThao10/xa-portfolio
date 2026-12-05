@@ -1,4 +1,3 @@
-import Loader from 'react-loaders';
 import './index.scss';
 import AnimatedLetters from '../AnimatedLetters';
 import { useRef, useState } from 'react';
@@ -20,7 +19,7 @@ const Contact = () => {
                 'service_fymntdq',
                 'template_wl6a7qr',
                 refForm.current,
-                'sTNzvhyiRJJiNst85',
+                { publicKey: 'sTNzvhyiRJJiNst85' },
             )
             .then(
                 () => {
@@ -48,7 +47,7 @@ const Contact = () => {
                             <p>
                                 If you have any questions or just wanted to chat, feel free to reach out to me! 
                             </p>
-                            <form ref={refForm} onSubmit={sendEmail}>
+                            <form ref={refForm} onSubmit={sendEmail} className='contact-form'>
                                 <ul>
                                     <li className='half'>
                                         <input type="text" name='from_name' 
@@ -95,7 +94,6 @@ const Contact = () => {
                     </div>
             </div>
             </div>
-            <Loader type='pacman' />
         </>
     )
 }
