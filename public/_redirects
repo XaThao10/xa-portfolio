@@ -1,0 +1,3 @@
+# Single-page app: let React Router handle every path.
+# Real files (assets, favicon, etc.) are still served first.
+/*    /index.html    200
