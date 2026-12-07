@@ -27,7 +27,7 @@ const Contact = () => {
                     window.location.reload(false)
                 },
                 () => {
-                    alert("Falied to send the message, pase try again.")
+                    alert("Failed to send the message, please try again.")
                 }
             )
     }
