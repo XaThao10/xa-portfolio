@@ -36,12 +36,10 @@ h1{
 .hero-text-animation{
     display: inline-block;
     margin-bottom: 30px;
-    // Small right padding so the italic slant of the last letter isn't clipped.
     padding-right: 0.15em;
     // Shrinks a little on phones so "Senior Web Developer" fits on one line.
     font-size: clamp(16px, 5.2vw, 28px);
     font-weight: 800;
-    font-style: italic;
     // Site colors: teal to mint to gold, slowly shimmering across the text.
     background: linear-gradient(
         90deg,
@@ -78,11 +76,12 @@ h1{
 
 h2{
     color: #D3d3d3;
-    font-family: monospace;
+    // Same face as the page headings.
+    font-family: 'Marker Felt', sans-serif;
     margin-top: 15px;
     font-size: 28px !important;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: 1px;
     animation: reveal 0.7s 0.55s backwards;
 }
 
