@@ -35,7 +35,7 @@ const heroSteps = [
     2000,
     ' Music Enthusiast',
     2000,
-    ' Sport Enthusiast',
+    ' Sports Enthusiast',
     2000,
     ' Outdoor Enthusiast',
     2000,
