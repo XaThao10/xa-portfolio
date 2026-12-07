@@ -127,7 +127,13 @@ const Home = () =>{
                 {/* Portrait cut out from its studio backdrop, so only the person sits on the page. */}
                 <div className='hero__visual' aria-hidden='true'>
                     <div className='hero__portrait'>
-                        <img src={heroPortrait} alt='' fetchPriority='high' />
+                        {/* Black-and-white base, the same photo in color swept in on top,
+                            and a gradient outline traced just ahead of the color. */}
+                        <img className='hero__portrait-base' src={heroPortrait} alt='' fetchPriority='high' />
+                        <img className='hero__portrait-color' src={heroPortrait} alt='' />
+                        <div className='hero__outline'>
+                            <div className='hero__outline-line' />
+                        </div>
                     </div>
                 </div>
             </section>
