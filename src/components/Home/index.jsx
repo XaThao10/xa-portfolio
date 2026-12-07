@@ -2,7 +2,7 @@ import './index.scss';
 import { Link } from 'react-router';
 import { useState } from 'react'
 import AnimatedLetters from '../AnimatedLetters';
-import heroAvatar from '../../assets/images/hero_Avatar.jpg';
+import heroPortrait from '../../assets/images/hero_Cutout.png';
 import { FaArrowRight } from "react-icons/fa";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
@@ -73,17 +73,8 @@ const Home = () =>{
 
     return (
         <div className='container home'>
-            <div className='row-1'>
-                <div className='col-lg' align="center">
-                    <div className='hero-avatar'>
-                        <div className='avatar'>
-                            <img src={heroAvatar} alt="Xa" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div className="row-1">
-                <div className='col-lg' align="center">
+            <section className='hero'>
+                <div className='hero__content'>
                     <h1>
                         <span className={letterClass} style={{ '--i': 11 }}>H</span>
                         <span className={letterClass} style={{ '--i': 12 }}>i,</span>
@@ -103,20 +94,43 @@ const Home = () =>{
                             wrapper='b'
                             steps={heroSteps} />
                     </h2>
-                    <div className="social-icons-container">
-                        <a href='https://www.linkedin.com/in/thaoxa/' target="_blank" rel="noreferrer" aria-label="LinkedIn" className='social-bubble'>
-                            <FontAwesomeIcon icon={faLinkedin} />
-                        </a>
-                        <a href='https://github.com/XaThao10/' target="_blank" rel="noreferrer" aria-label="GitHub" className='social-bubble'>
-                            <FontAwesomeIcon icon={faGithub} />
-                        </a>
-                        <a href='mailto:xathao7@gmail.com' aria-label="Email" className='social-bubble'>
-                            <FontAwesomeIcon icon={faEnvelope} />
-                        </a>
+                    <div className='hero__intro'>
+                        I build, develop, and maintain websites and digital experiences, from custom
+                        WordPress sites and React apps to enterprise platforms on Adobe Experience Manager.
                     </div>
-                    <Link to="/contact" className='flat-button hero-cta'>CONTACT ME</Link>
+                    <div className='hero__stats'>
+                        <div className='hero__stat'>
+                            <strong>7+</strong>
+                            <span>Years building<br />for the web</span>
+                        </div>
+                        <div className='hero__stat'>
+                            <strong>AEM</strong>
+                            <span>WordPress<br />&amp; React</span>
+                        </div>
+                    </div>
+                    <div className='hero__actions'>
+                        <Link to="/contact" className='flat-button hero-cta'>CONTACT ME</Link>
+                        <div className="social-icons-container">
+                            <a href='https://www.linkedin.com/in/thaoxa/' target="_blank" rel="noreferrer" aria-label="LinkedIn" className='social-bubble'>
+                                <FontAwesomeIcon icon={faLinkedin} />
+                            </a>
+                            <a href='https://github.com/XaThao10/' target="_blank" rel="noreferrer" aria-label="GitHub" className='social-bubble'>
+                                <FontAwesomeIcon icon={faGithub} />
+                            </a>
+                            <a href='mailto:xathao7@gmail.com' aria-label="Email" className='social-bubble'>
+                                <FontAwesomeIcon icon={faEnvelope} />
+                            </a>
+                        </div>
+                    </div>
                 </div>
-            </div>
+
+                {/* Portrait cut out from its studio backdrop, so only the person sits on the page. */}
+                <div className='hero__visual' aria-hidden='true'>
+                    <div className='hero__portrait'>
+                        <img src={heroPortrait} alt='' fetchPriority='high' />
+                    </div>
+                </div>
+            </section>
 
             <section className='tech-marquee' aria-label='Technologies I work with'>
                 <div className='tech-marquee__label'>Tech I work with</div>
