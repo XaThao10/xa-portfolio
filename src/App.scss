@@ -34,7 +34,9 @@ textarea{
 }
 
 .row{
-  margin-top: 150px !important;
+  // Room for the decorative <h1> tag above the page title. The side nav
+  // means pages no longer need to clear a top bar on desktop.
+  margin-top: 80px !important;
 
   .col-lg{
       padding: 10px 15px;
@@ -149,13 +151,11 @@ textarea{
 
 
  
-/* For Mobile Portrait View */
-@media screen and (max-device-width: 480px)
-and (orientation: portrait) {
+/* Tablet and phone: the sticky top bar already sits above the content. */
+@media screen and (max-width: 860px) {
   .row{
     margin-top: 50px !important;
   }
-  
 }
  
 /* For Mobile Landscape View */

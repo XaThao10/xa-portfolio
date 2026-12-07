@@ -140,8 +140,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 24px;
-    min-height: min(860px, calc(100vh - 120px));
-    padding: 40px 0 10px;
+    padding: 10px 0 0;
 }
 
 .hero__content{
@@ -246,9 +245,20 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     align-items: center;
     justify-content: center;
     // Fill the hero's height and reach out toward the nav on the left.
-    height: min(88vh, 860px);
-    min-height: 600px;
+    // Sized from the viewport so the "Tech I work with" line below lines up
+    // with the divider above the sidebar's social icons, which sits 145px
+    // above the bottom of the screen: 145 + 29 (hero padding and label offset).
+    height: calc(100vh - 174px);
+    min-height: 560px;
+    // Resize in step with the sidebar's collapse animation.
+    transition: height 0.45s $ease;
     margin-left: -40px;
+}
+
+// Collapsed sidebar: its social icons stack vertically, so the divider above
+// them sits 257px from the bottom instead of 145px.
+.site-sidebar.is-collapsed ~ .site-main .hero__visual{
+    height: calc(100vh - 286px);
 }
 
 .hero__portrait{
@@ -266,27 +276,84 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
         linear-gradient(180deg, #000 70%, transparent 100%),
         linear-gradient(90deg, transparent 0%, #000 14%);
     mask-composite: intersect;
-    animation: portrait-in 1.2s $ease 0.15s backwards;
+    // Slide in, then sweep color and the outline across from left to right.
+    animation:
+        portrait-in 1.2s $ease 0.15s backwards,
+        portrait-sweep 3.5s cubic-bezier(0.45, 0, 0.25, 1) 1.4s both;
 
     img{
+        position: absolute;
+        inset: 0;
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: contain;
-        object-position: center bottom;
-        // Loads in black and white, then fades into full color once the
-        // slide-in has settled.
-        animation: portrait-tone 2s ease-in-out 1.4s backwards;
+        // Fill the column, anchored at the top so the head is never cropped.
+        object-fit: cover;
+        object-position: center top;
     }
 }
 
-@keyframes portrait-tone{
-    from{
-        filter: grayscale(1) contrast(1.1);
-    }
-    to{
-        filter: grayscale(0) contrast(1);
-    }
+// How far the color and outline have swept across, from 0% (left) to 100%.
+@property --sweep{
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 100%;
+}
+
+@keyframes portrait-sweep{
+    from{ --sweep: 0%; }
+    to{ --sweep: 100%; }
+}
+
+.hero__portrait-base{
+    filter: grayscale(1) contrast(1.1);
+}
+
+// Color copy, revealed left to right. Its soft edge ends exactly at the
+// outline's drawing front, so the color arrives with the line.
+.hero__portrait-color{
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--sweep) - 3%), transparent calc(var(--sweep) + 1%));
+    mask-image: linear-gradient(90deg, #000 calc(var(--sweep) - 3%), transparent calc(var(--sweep) + 1%));
+}
+
+// Outline in the same teal / mint / gold gradient as the typing text.
+// The wrapper carries the glow (a filter on the masked element itself would be cut off).
+.hero__outline{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px rgba(44, 212, 191, 0.5));
+}
+
+.hero__outline-line{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #2cd4bf 0%,
+        #7ef0d9 25%,
+        #ffe53f 50%,
+        #7ef0d9 75%,
+        #2cd4bf 100%
+    );
+    background-size: 200% auto;
+    animation: text-shine 6s linear infinite;
+    // The silhouette ring (matches the photo's size and crop), drawn up to the
+    // sweep front, the same place the color reaches.
+    -webkit-mask-image:
+        url('../../assets/images/hero_Outline.png'),
+        linear-gradient(90deg, #000 var(--sweep), transparent calc(var(--sweep) + 1%));
+    -webkit-mask-size: cover, 100% 100%;
+    -webkit-mask-position: center top, 0 0;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-image:
+        url('../../assets/images/hero_Outline.png'),
+        linear-gradient(90deg, #000 var(--sweep), transparent calc(var(--sweep) + 1%));
+    mask-size: cover, 100% 100%;
+    mask-position: center top, 0 0;
+    mask-repeat: no-repeat;
+    mask-composite: intersect;
 }
 
 @keyframes portrait-in{
@@ -469,8 +536,9 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
         display: none;
     }
 
+    // No sweep: the photo shows in color with the outline already drawn.
     .hero__portrait,
-    .hero__portrait img{
+    .hero__outline-line{
         animation: none;
     }
 }
