@@ -193,8 +193,17 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  // Three cards per row on desktop, two on tablets, one on phones.
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .skills__card {
@@ -239,7 +248,10 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .skills__chip {
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 10px;
   border-radius: 999px;
   font-family: monospace;
   font-size: 13px;
@@ -251,6 +263,12 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   &:hover {
     background: rgba(44, 212, 191, 0.12);
   }
+}
+
+.skills__chip-icon {
+  flex-shrink: 0;
+  font-size: 15px;
+  color: $teal; // generic icons; brand logos set their own color inline
 }
 
 @media (prefers-reduced-motion: reduce) {
