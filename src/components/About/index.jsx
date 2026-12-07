@@ -6,53 +6,125 @@ import {
   SiGit,
   SiGoogleanalytics,
   SiGoogletagmanager,
+  SiGooglesearchconsole,
   SiGraphql,
   SiGreensock,
   SiHtml5,
   SiJavascript,
+  SiJquery,
   SiPagespeedinsights,
   SiPhp,
   SiReact,
   SiSass,
   SiStorybook,
+  SiSwiper,
   SiVuedotjs,
   SiWordpress,
+  SiWpengine,
 } from 'react-icons/si';
-import { FaJava } from 'react-icons/fa6';
+import {
+  FaBoxesStacked,
+  FaCloudArrowUp,
+  FaCubes,
+  FaDiagramProject,
+  FaEnvelopeOpenText,
+  FaFileCode,
+  FaFlask,
+  FaFolderTree,
+  FaGaugeHigh,
+  FaJava,
+  FaLayerGroup,
+  FaMagnifyingGlass,
+  FaPlug,
+  FaPuzzlePiece,
+  FaScroll,
+  FaServer,
+  FaVideo,
+  FaWpforms,
+} from 'react-icons/fa6';
 import AnimatedLetters from '../AnimatedLetters';
 import './index.scss';
 import { useState } from 'react';
 
+// Each skill shows its logo where one exists. Tools without a public logo
+// (Adobe products, AEM internals, smaller SaaS tools) use a generic icon in
+// the site's teal instead (no color given).
 const skillGroups = [
   {
     id: 'core',
     title: 'Languages & Core Technologies',
-    items: ['HTML5', 'CSS3', 'SCSS', 'JavaScript', 'PHP', 'Java'],
+    items: [
+      { name: 'HTML5', Icon: SiHtml5, color: '#f06529' },
+      { name: 'CSS3', Icon: SiCss, color: '#3b9bf0' },
+      { name: 'SCSS', Icon: SiSass, color: '#e07aaa' },
+      { name: 'JavaScript', Icon: SiJavascript, color: '#f7df1e' },
+      { name: 'PHP', Icon: SiPhp, color: '#9a9fe0' },
+      { name: 'Java', Icon: FaJava, color: '#f89820' },
+    ],
   },
   {
     id: 'frameworks',
     title: 'Frameworks & Libraries',
-    items: ['React', 'Vue.js', 'jQuery', 'Bootstrap', 'GSAP', 'ScrollTrigger', 'Swiper'],
+    items: [
+      { name: 'React', Icon: SiReact, color: '#61dafb' },
+      { name: 'Vue.js', Icon: SiVuedotjs, color: '#42b883' },
+      { name: 'jQuery', Icon: SiJquery, color: '#4fa3e0' },
+      { name: 'Bootstrap', Icon: SiBootstrap, color: '#a47ff0' },
+      { name: 'GSAP', Icon: SiGreensock, color: '#88ce02' },
+      { name: 'ScrollTrigger', Icon: FaScroll, color: '#88ce02' },
+      { name: 'Swiper', Icon: SiSwiper, color: '#8f6cff' },
+    ],
   },
   {
     id: 'cms',
     title: 'CMS & Digital Experience Platforms',
-    items: ['WordPress', 'Adobe Experience Manager (AEM)', 'Adobe Experience Platform', 'Drupal'],
+    items: [
+      { name: 'WordPress', Icon: SiWordpress, color: '#4aa3df' },
+      { name: 'Adobe Experience Manager (AEM)', Icon: FaCubes, color: '#ff3b2f' },
+      { name: 'Adobe Experience Platform', Icon: FaLayerGroup, color: '#ff3b2f' },
+      { name: 'Drupal', Icon: SiDrupal, color: '#3ba6e8' },
+    ],
   },
   {
     id: 'tools',
     title: 'Development Tools & Component Systems',
-    items: ['Git', 'Storybook', 'AEM Core Components', 'REST APIs', 'GraphQL', 'Sling Models', 'OSGi', 'JCR', 'HTL'],
+    items: [
+      { name: 'Git', Icon: SiGit, color: '#f05032' },
+      { name: 'Storybook', Icon: SiStorybook, color: '#ff4785' },
+      { name: 'AEM Core Components', Icon: FaPuzzlePiece, color: '#ff3b2f' },
+      { name: 'REST APIs', Icon: FaPlug },
+      { name: 'GraphQL', Icon: SiGraphql, color: '#e535ab' },
+      { name: 'Sling Models', Icon: FaDiagramProject },
+      { name: 'OSGi', Icon: FaBoxesStacked },
+      { name: 'JCR', Icon: FaFolderTree },
+      { name: 'HTL', Icon: FaFileCode },
+    ],
   },
   {
     id: 'marketing',
     title: 'Marketing, Analytics & Integrations',
-    items: ['Coveo', 'VWO', 'Google Analytics 4', 'Google Tag Manager', 'Google Search Console', 'Vidyard', 'Gravity Forms', 'Contact Form 7'],
+    items: [
+      { name: 'Coveo', Icon: FaMagnifyingGlass },
+      { name: 'VWO', Icon: FaFlask },
+      { name: 'Google Analytics 4', Icon: SiGoogleanalytics, color: '#f9ab00' },
+      { name: 'Google Tag Manager', Icon: SiGoogletagmanager, color: '#5b9bf5' },
+      { name: 'Google Search Console', Icon: SiGooglesearchconsole, color: '#5b9bf5' },
+      { name: 'Vidyard', Icon: FaVideo },
+      { name: 'Gravity Forms', Icon: FaWpforms },
+      { name: 'Contact Form 7', Icon: FaEnvelopeOpenText },
+    ],
   },
   {
     id: 'infra',
     title: 'Infrastructure & Performance',
-    items: ['Cloudflare', 'WP Engine', 'Adobe Cloud Manager', 'AEM Dispatcher', 'PageSpeed Insights', 'Core Web Vitals'],
+    items: [
+      { name: 'Cloudflare', Icon: SiCloudflare, color: '#f38020' },
+      { name: 'WP Engine', Icon: SiWpengine, color: '#0ecad4' },
+      { name: 'Adobe Cloud Manager', Icon: FaCloudArrowUp, color: '#ff3b2f' },
+      { name: 'AEM Dispatcher', Icon: FaServer, color: '#ff3b2f' },
+      { name: 'PageSpeed Insights', Icon: SiPagespeedinsights, color: '#4caf7a' },
+      { name: 'Core Web Vitals', Icon: FaGaugeHigh, color: '#4caf7a' },
+    ],
   },
 ];
 
@@ -185,8 +257,11 @@ const About = () => {
               >
                 <h3 className='skills__title'>{title}</h3>
                 <div className='skills__chips'>
-                  {items.map((item) => (
-                    <span className='skills__chip' key={item}>{item}</span>
+                  {items.map(({ name, Icon, color }) => (
+                    <span className='skills__chip' key={name}>
+                      <Icon className='skills__chip-icon' style={color ? { color } : undefined} aria-hidden='true' />
+                      {name}
+                    </span>
                   ))}
                 </div>
               </div>
