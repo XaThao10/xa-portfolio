@@ -140,8 +140,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 24px;
-    min-height: min(860px, calc(100vh - 120px));
-    padding: 40px 0 10px;
+    padding: 10px 0 0;
 }
 
 .hero__content{
@@ -246,9 +245,20 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     align-items: center;
     justify-content: center;
     // Fill the hero's height and reach out toward the nav on the left.
-    height: min(88vh, 860px);
-    min-height: 600px;
+    // Sized from the viewport so the "Tech I work with" line below lines up
+    // with the divider above the sidebar's social icons, which sits 145px
+    // above the bottom of the screen: 145 + 29 (hero padding and label offset).
+    height: calc(100vh - 174px);
+    min-height: 560px;
+    // Resize in step with the sidebar's collapse animation.
+    transition: height 0.45s $ease;
     margin-left: -40px;
+}
+
+// Collapsed sidebar: its social icons stack vertically, so the divider above
+// them sits 257px from the bottom instead of 145px.
+.site-sidebar.is-collapsed ~ .site-main .hero__visual{
+    height: calc(100vh - 286px);
 }
 
 .hero__portrait{
@@ -272,8 +282,9 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: contain;
-        object-position: center bottom;
+        // Fill the column, anchored at the top so the head is never cropped.
+        object-fit: cover;
+        object-position: center top;
         // Loads in black and white, then fades into full color once the
         // slide-in has settled.
         animation: portrait-tone 2s ease-in-out 1.4s backwards;
