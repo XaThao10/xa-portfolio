@@ -5,6 +5,7 @@ import './index.scss';
 import 'bootstrap/dist/css/bootstrap.css';
 import NavBar from "../NavBar";
 import ResumeModal from "../Resume";
+import Sparks from "../Sparks";
 
 
 const Layout = () => {
@@ -18,7 +19,9 @@ const Layout = () => {
 
     return (
     <div className='App'>
-        
+        {/* Floating sparks behind every page. */}
+        <Sparks />
+
         <NavBar />
         {/* Re-keyed on every route so the progress bar and page transition replay. */}
         <div className='route-progress' key={`bar-${location.pathname}`} aria-hidden='true' />
