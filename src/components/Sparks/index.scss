@@ -1,0 +1,56 @@
+// Fixed layer behind all page content (z-index -1 keeps it under the text
+// but above the body's background color).
+.site-sparks {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.site-sparks__dot {
+    position: absolute;
+    bottom: -12px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: #7ef0d9;
+    box-shadow: 0 0 10px #2cd4bf;
+    opacity: 0;
+    animation: site-spark var(--dur) linear var(--delay) infinite;
+
+    &.is-mint {
+        background: #c9fff3;
+        box-shadow: 0 0 8px #7ef0d9;
+    }
+
+    &.is-gold {
+        background: #ffe53f;
+        box-shadow: 0 0 8px #ffe53f;
+    }
+}
+
+// Rise from the bottom of the screen to the top, drifting sideways and
+// fading in and out so none of them pop.
+@keyframes site-spark {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.6);
+    }
+    12% { opacity: 0.85; }
+    80% { opacity: 0.6; }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--drift), -105vh, 0) scale(1);
+    }
+}
+
+// Fewer sparks on small screens.
+@media (max-width: 760px) {
+    .site-sparks__dot:nth-child(n + 19) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-sparks { display: none; }
+}
