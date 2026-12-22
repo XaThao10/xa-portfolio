@@ -4,6 +4,7 @@ import Sidebar from '../Sidebar';
 import './index.scss';
 import 'bootstrap/dist/css/bootstrap.css';
 import NavBar from "../NavBar";
+import ResumeModal from "../Resume";
 
 
 const Layout = () => {
@@ -26,6 +27,8 @@ const Layout = () => {
                 <Outlet/>
             </div>
         </main>
+        {/* Opens over any page when the URL ends in #resume. */}
+        <ResumeModal />
     </div>
     )
 }

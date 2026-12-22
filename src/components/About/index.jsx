@@ -29,6 +29,7 @@ import {
   FaDiagramProject,
   FaEnvelopeOpenText,
   FaFileCode,
+  FaFileLines,
   FaFlask,
   FaFolderTree,
   FaGaugeHigh,
@@ -43,6 +44,7 @@ import {
   FaWpforms,
 } from 'react-icons/fa6';
 import AnimatedLetters from '../AnimatedLetters';
+import { ResumeLink } from '../Resume';
 import './index.scss';
 import { useState } from 'react';
 
@@ -194,6 +196,9 @@ const About = () => {
               <p>Throughout my career, I&rsquo;ve had the opportunity to work with a variety of technologies, from building custom WordPress websites and React applications to developing enterprise-level digital experiences with Adobe Experience Manager (AEM). I enjoy working across the entire development process, translating designs into functional, responsive, and scalable solutions.</p>
               <p>My experience spans front-end development, CMS architecture, API integrations, component development, performance optimization, and collaborating with designers, developers, and cross-functional teams to bring ideas to life.</p>
               <p>I&rsquo;m always looking to expand my skill set, explore new technologies, and find better ways to build for the web.</p>
+              <ResumeLink className='resume-open about-resume'>
+                <FaFileLines aria-hidden='true' /> VIEW MY RESUME
+              </ResumeLink>
             </div>
           </div>
 

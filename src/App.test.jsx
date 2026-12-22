@@ -19,3 +19,13 @@ test('renders the work page', () => {
   );
   expect(screen.getByText('React Movie App')).toBeInTheDocument();
 });
+
+test('opens the resume popup from #resume', () => {
+  render(
+    <MemoryRouter initialEntries={['/about#resume']}>
+      <App />
+    </MemoryRouter>
+  );
+  expect(screen.getByRole('dialog', { name: /xa thao/i })).toBeInTheDocument();
+  expect(screen.getByText('Midwest Veterinary Supply', { exact: false })).toBeInTheDocument();
+});
