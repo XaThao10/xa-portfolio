@@ -279,3 +279,10 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     transition: none !important;
   }
 }
+
+// Opens the resume popup; shares .resume-open styles from Resume/index.scss.
+.about-resume {
+  margin-top: 6px;
+  padding: 11px 24px;
+  font-size: 15px;
+}

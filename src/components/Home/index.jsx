@@ -27,6 +27,8 @@ import {
     SiWordpress,
 } from 'react-icons/si';
 import Typical from "../Typical";
+import { ResumeLink } from "../Resume";
+import { FaFileLines } from "react-icons/fa6";
 
 const heroSteps = [
     ' Senior Web Developer',
@@ -110,6 +112,9 @@ const Home = () =>{
                     </div>
                     <div className='hero__actions'>
                         <Link to="/contact" className='flat-button hero-cta'>CONTACT ME</Link>
+                        <ResumeLink className='resume-open hero-resume'>
+                            <FaFileLines aria-hidden='true' /> RESUME
+                        </ResumeLink>
                         <div className="social-icons-container">
                             <a href='https://www.linkedin.com/in/thaoxa/' target="_blank" rel="noreferrer" aria-label="LinkedIn" className='social-bubble'>
                                 <FontAwesomeIcon icon={faLinkedin} />

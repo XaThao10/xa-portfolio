@@ -112,6 +112,14 @@ h2{
     animation: reveal 0.7s 0.85s backwards;
 }
 
+// Teal outline twin of the CONTACT ME button; opens the resume popup.
+.hero-resume{
+    padding: 12px 26px;
+    font-size: 18px;
+    letter-spacing: 4px;
+    animation: reveal 0.7s 0.92s backwards;
+}
+
 /* social icons */
 .social-icons-container{
     display: flex;
@@ -228,7 +236,9 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     align-items: center;
     gap: 22px;
 
+    // The two buttons share a row; the social icons get their own row below.
     .social-icons-container{
+        flex-basis: 100%;
         margin: 0;
         justify-content: flex-start;
     }
