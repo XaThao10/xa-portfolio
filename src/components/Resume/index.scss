@@ -97,7 +97,7 @@ $card: linear-gradient(160deg, rgba(19, 33, 49, 0.9), rgba(11, 19, 30, 0.9));
 
 .resume__name {
     margin: 0;
-    font-family: 'Marker Felt', sans-serif;
+    font-family: 'Marker Felt', 'Chewy', sans-serif;
     font-size: clamp(36px, 5vw, 52px);
     line-height: 1.05;
     color: $teal;
@@ -112,7 +112,7 @@ $card: linear-gradient(160deg, rgba(19, 33, 49, 0.9), rgba(11, 19, 30, 0.9));
 
 .resume__title {
     margin: 6px 0 2px;
-    font-family: 'Marker Felt', sans-serif;
+    font-family: 'Marker Felt', 'Chewy', sans-serif;
     font-size: 21px;
     color: #e6edf3;
     animation: resume-rise 0.6s $ease 0.5s both;
@@ -542,7 +542,7 @@ $card: linear-gradient(160deg, rgba(19, 33, 49, 0.9), rgba(11, 19, 30, 0.9));
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: 'Marker Felt', sans-serif;
+    font-family: 'Marker Felt', 'Chewy', sans-serif;
     font-size: 34px;
     line-height: 1;
     color: $teal;
@@ -915,7 +915,7 @@ $card: linear-gradient(160deg, rgba(19, 33, 49, 0.9), rgba(11, 19, 30, 0.9));
 }
 
 .resume-job__role {
-    font-family: 'Marker Felt', sans-serif;
+    font-family: 'Marker Felt', 'Chewy', sans-serif;
     font-size: 22px;
     color: #e6edf3;
 }
@@ -1154,7 +1154,7 @@ $card: linear-gradient(160deg, rgba(19, 33, 49, 0.9), rgba(11, 19, 30, 0.9));
 
 .resume-edu__field {
     margin: 4px 0 !important;
-    font-family: 'Marker Felt', sans-serif;
+    font-family: 'Marker Felt', 'Chewy', sans-serif;
     font-size: 20px;
     color: #e6edf3;
 }
@@ -1178,7 +1178,7 @@ $card: linear-gradient(160deg, rgba(19, 33, 49, 0.9), rgba(11, 19, 30, 0.9));
 
     p {
         margin: 0;
-        font-family: 'Marker Felt', sans-serif;
+        font-family: 'Marker Felt', 'Chewy', sans-serif;
         font-size: 24px;
         color: #e6edf3;
     }

@@ -3,11 +3,11 @@ h1{
     font-size: 53px !important;
     margin: 0;
     padding: 15px 0px;
-    font-family: 'Marker Felt';
+    font-family: 'Marker Felt', 'Chewy', cursive;
 
     &::before{
         content: '<h1>';
-        font-family: Trattatello;
+        font-family: Trattatello, 'Fondamento', serif;
         color: #ffe53f;
         font-size: 18px;
         position: absolute;
@@ -19,7 +19,7 @@ h1{
 
     &::after{
         content: '</h1>';
-        font-family: Trattatello;
+        font-family: Trattatello, 'Fondamento', serif;
         color: #ffe53f;
         font-size: 18px;
         position: absolute;

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router";
 import "./index.scss";
-import Logo from "../../assets/images/Xa_Logo.png";
+import Logo from "../../assets/images/Xa_Mark.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAnglesLeft,

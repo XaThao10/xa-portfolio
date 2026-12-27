@@ -44,7 +44,7 @@ textarea{
   
       h1{
         font-size: 53px;
-        font-family: 'Marker Felt' !important;
+        font-family: 'Marker Felt', 'Chewy', cursive !important;
         font-weight: bolder;
         color: #2cd4bf;
         margin-top: 0;
@@ -54,7 +54,7 @@ textarea{
 
         &::before{
         content: '<h1>';
-        font-family: Trattatello;
+        font-family: Trattatello, 'Fondamento', serif;
         color: #ffe53f;
         font-size: 18px;
         position: absolute;
@@ -65,7 +65,7 @@ textarea{
 
         &::after{
             content: '</h1>';
-            font-family: Trattatello;
+            font-family: Trattatello, 'Fondamento', serif;
             color: #ffe53f;
             font-size: 18px;
             position: absolute;
