@@ -1,0 +1,28 @@
+/*
+  Web fallbacks for the site's display fonts.
+
+  Marker Felt and Trattatello only come with macOS and iOS. Every font list
+  names them first, so Apple devices keep the exact same look and never
+  download these files. Windows, Android and Linux get the closest free
+  match instead of a plain default font:
+    Marker Felt  -> Chewy       (Apache License 2.0)
+    Trattatello  -> Fondamento  (SIL Open Font License 1.1)
+  Both via Fontsource, latin subset.
+*/
+
+@font-face {
+  font-family: 'Chewy';
+  font-style: normal;
+  /* One weight only: covering the full range stops browsers from faking bold. */
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/chewy-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fondamento';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/fondamento-latin.woff2') format('woff2');
+}
